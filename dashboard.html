@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | CarbonTrack</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #16232e;
+      --bg-card: #1e2d3a;
+      --green: #6ee7b7;
+      --green-dark: #0a7d4f;
+      --yellow: #ffe066;
+      --red: #ff5e5e;
+      --text: #e6f1ef;
+      --text-muted: #b2c2c2;
+      --border: #233447;
+    }
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #12201a;
+      color: #fff;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--green);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--green);
+    }
+    .dashboard-hero {
+      background: linear-gradient(90deg, #1e2d3a 60%, #16232e 100%);
+      padding: 2.5rem 0 1.5rem 0;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(110,231,183,0.04);
+    }
+    .dashboard-hero h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.7rem;
+      letter-spacing: 1px;
+    }
+    .dashboard-hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .dashboard-filters {
+      max-width: 1100px;
+      margin: 1.5rem auto 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: flex-end;
+      align-items: center;
+      background: var(--bg-card);
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(110,231,183,0.04);
+    }
+    .dashboard-filters label {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-right: 0.4rem;
+    }
+    .dashboard-filters select, .dashboard-filters input[type="range"] {
+      background: #233447;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.3rem 0.8rem;
+      font-size: 1rem;
+      margin-right: 1rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .dashboard-filters select:focus, .dashboard-filters input[type="range"]:focus {
+      border: 1.5px solid var(--green);
+    }
+    .dashboard-main {
+      max-width: 1100px;
+      margin: 2rem auto 2.5rem auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .dashboard-charts {
+      flex: 2 1 480px;
+      min-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      min-height: 470px;
+      position: relative;
+    }
+    .dashboard-card {
+      background: var(--bg-card);
+      border-radius: 1.1rem;
+      box-shadow: 0 2px 12px rgba(110,231,183,0.08);
+      padding: 1.5rem 1.2rem 1.2rem 1.2rem;
+      margin-bottom: 0.5rem;
+      transition: box-shadow 0.2s;
+      position: relative;
+    }
+    .dashboard-card:hover {
+      box-shadow: 0 6px 24px rgba(110,231,183,0.18);
+    }
+    .dashboard-card h3 {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 0.7rem;
+    }
+    .dashboard-actions {
+      flex: 1 1 320px;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .recommendations-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0.5rem;
+    }
+    .recommendations-table th, .recommendations-table td {
+      padding: 0.7rem 0.6rem;
+      text-align: left;
+      font-size: 1rem;
+    }
+    .recommendations-table th {
+      color: var(--green);
+      font-weight: 600;
+      background: #233447;
+      border-radius: 0.5rem 0.5rem 0 0;
+    }
+    .recommendations-table tr {
+      background: var(--bg-card);
+      transition: background 0.18s;
+    }
+    .recommendations-table tr:hover {
+      background: #233447;
+    }
+    .urgency-dot {
+      display: inline-block;
+      width: 0.9em;
+      height: 0.9em;
+      border-radius: 50%;
+      margin-right: 0.4em;
+      vertical-align: middle;
+    }
+    .urgency-red { background: var(--red);}
+    .urgency-yellow { background: var(--yellow);}
+    .urgency-green { background: var(--green);}
+    .recommendation-list {
+      margin: 0;
+      padding-left: 1.2em;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+    .recommendation-list li {
+      margin-bottom: 0.2em;
+    }
+    .toggle-btn {
+      background: var(--green-dark);
+      color: #fff;
+      border: none;
+      border-radius: 1.2rem;
+      padding: 0.38rem 1.1rem;
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-right: 0.7rem;
+      margin-bottom: 0.5rem;
+      transition: background 0.18s;
+      outline: none;
+    }
+    .toggle-btn.active, .toggle-btn:hover {
+      background: var(--green);
+      color: #16232e;
+    }
+    .download-btn {
+      background: var(--green);
+      color: #16232e;
+      border: none;
+      border-radius: 1.2rem;
+      padding: 0.5rem 1.3rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1.2rem;
+      transition: background 0.18s;
+      box-shadow: 0 2px 8px rgba(110,231,183,0.08);
+    }
+    .download-btn:hover {
+      background: #fff;
+      color: var(--green-dark);
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 1.1em;
+      height: 1.1em;
+      border-radius: 50%;
+      margin-right: 0.4em;
+      vertical-align: middle;
+    }
+    .dashboard-card canvas {
+      display: block;
+      height: 400px !important;
+      max-height: 400px;
+      width: 100% !important;
+    }
+    @media (max-width: 900px) {
+      .dashboard-main {
+        flex-direction: column;
+        gap: 2.5rem;
+      }
+      .dashboard-charts, .dashboard-actions {
+        min-width: 0;
+      }
+    }
+    @media (max-width: 600px) {
+      .dashboard-hero h2 {
+        font-size: 1.3rem;
+      }
+      .dashboard-filters {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+        padding: 1rem 0.7rem;
+      }
+      .dashboard-main {
+        padding: 0 0.2rem;
+      }
+      .dashboard-card {
+        padding: 1rem 0.5rem 0.7rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      
+      <li><a href="offset.html">Offsets</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="awareness.html">Awareness</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="dashboard-hero" data-aos="fade-down">
+  <h2>Carbon Footprint Dashboard</h2>
+  <p>Analyze, compare, and visualize carbon emissions across Indian coal mining regions and companies.<br />
+    Track progress, view predictions, and get actionable recommendations for a greener future.</p>
+</section>
+<section class="dashboard-filters" data-aos="fade-up">
+  <label for="regionFilter">Region:</label>
+  <select id="regionFilter">
+    <option value="All">All</option>
+    <option value="Eastern">Eastern</option>
+    <option value="Central">Central</option>
+    <option value="Western">Western</option>
+    <option value="Northern">Northern</option>
+    <option value="Southern">Southern</option>
+  </select>
+  <label for="companyFilter">Company:</label>
+  <select id="companyFilter">
+    <option value="All">All</option>
+    <option value="Coal India Ltd">Coal India Ltd</option>
+    <option value="Singareni Collieries">Singareni Collieries</option>
+    <option value="Western Coalfields">Western Coalfields</option>
+    <option value="Northern Coalfields">Northern Coalfields</option>
+    <option value="Mahanadi Coalfields">Mahanadi Coalfields</option>
+  </select>
+  <label for="yearRange">Year Range:</label>
+  <input type="range" id="yearRange" min="2000" max="2025" value="2025" step="1" style="width: 120px;" />
+  <span id="yearRangeLabel">2000–2025</span>
+</section>
+<main class="dashboard-main">
+  <section class="dashboard-charts">
+    <div class="dashboard-card" data-aos="fade-up">
+      <h3>Historical CO₂ Emissions (Stacked by Region)</h3>
+      <canvas id="emissionsChart"></canvas>
+      <div class="chart-legend" id="chartLegend"></div>
+    </div>
+    <div class="dashboard-card" data-aos="fade-up" data-aos-delay="100">
+      <h3>Comparison: Regional Trends</h3>
+      <div id="toggleBtns"></div>
+      <canvas id="comparisonChart"></canvas>
+    </div>
+    <button class="download-btn" id="downloadPDF" data-aos="fade-up" data-aos-delay="200">
+      Download PDF Report
+    </button>
+  </section>
+  <aside class="dashboard-actions">
+    <div class="dashboard-card" data-aos="fade-left">
+      <h3>Improvement Recommendations</h3>
+      <table class="recommendations-table" id="recommendationsTable">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Region</th>
+            <th>Top 5 Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </aside>
+</main>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  AOS.init();
+
+  const emissionsData = [
+    { Year: 2000, Northern: 152.48, Eastern: 119.45, Central: 101.94, Southern: 94.57, Western: 109.06 },
+    { Year: 2001, Northern: 151.33, Eastern: 128.32, Central: 104.50, Southern: 90.39, Western: 114.27 },
+    { Year: 2002, Northern: 152.68, Eastern: 122.14, Central: 105.13, Southern: 87.86, Western: 107.30 },
+    { Year: 2003, Northern: 154.69, Eastern: 121.95, Central: 107.54, Southern: 92.68, Western: 110.65 },
+    { Year: 2004, Northern: 167.33, Eastern: 127.10, Central: 109.00, Southern: 92.93, Western: 116.22 },
+    { Year: 2005, Northern: 163.05, Eastern: 125.40, Central: 112.13, Southern: 97.20, Western: 119.33 },
+    { Year: 2006, Northern: 161.99, Eastern: 139.41, Central: 113.16, Southern: 97.63, Western: 125.89 },
+    { Year: 2007, Northern: 161.40, Eastern: 134.84, Central: 109.52, Southern: 98.62, Western: 125.49 },
+    { Year: 2008, Northern: 173.69, Eastern: 136.69, Central: 117.25, Southern: 103.50, Western: 120.89 },
+    { Year: 2009, Northern: 168.90, Eastern: 136.16, Central: 122.97, Southern: 107.23, Western: 121.85 },
+    { Year: 2010, Northern: 176.62, Eastern: 138.46, Central: 119.97, Southern: 109.84, Western: 135.12 },
+    { Year: 2011, Northern: 182.16, Eastern: 138.64, Central: 123.27, Southern: 110.79, Western: 137.00 },
+    { Year: 2012, Northern: 177.60, Eastern: 143.26, Central: 123.08, Southern: 108.01, Western: 138.45 },
+    { Year: 2013, Northern: 189.28, Eastern: 145.71, Central: 131.61, Southern: 114.48, Western: 134.72 },
+    { Year: 2014, Northern: 186.81, Eastern: 154.15, Central: 130.69, Southern: 119.89, Western: 128.92 },
+    { Year: 2015, Northern: 191.61, Eastern: 150.35, Central: 132.10, Southern: 117.28, Western: 133.55 },
+    { Year: 2016, Northern: 188.90, Eastern: 153.43, Central: 139.63, Southern: 117.25, Western: 140.37 },
+    { Year: 2017, Northern: 189.99, Eastern: 157.66, Central: 138.39, Southern: 119.01, Western: 147.75 },
+    { Year: 2018, Northern: 195.49, Eastern: 159.87, Central: 137.49, Southern: 121.42, Western: 146.23 },
+    { Year: 2019, Northern: 190.18, Eastern: 159.18, Central: 142.58, Southern: 124.22, Western: 148.96 },
+    { Year: 2020, Northern: 192.92, Eastern: 158.32, Central: 142.97, Southern: 123.59, Western: 151.35 },
+    { Year: 2021, Northern: 204.52, Eastern: 169.54, Central: 146.72, Southern: 128.57, Western: 153.80 },
+    { Year: 2022, Northern: 195.41, Eastern: 163.89, Central: 148.58, Southern: 136.99, Western: 155.43 },
+    { Year: 2023, Northern: 209.01, Eastern: 165.86, Central: 147.09, Southern: 134.83, Western: 161.31 },
+    { Year: 2024, Northern: 213.96, Eastern: 164.36, Central: 157.01, Southern: 128.99, Western: 162.75 },
+    { Year: 2025, Northern: 223.45, Eastern: 166.04, Central: 153.30, Southern: 135.30, Western: 160.49 }
+  ];
+
+  const regions = ["Eastern", "Central", "Western", "Northern", "Southern"];
+  const companies = [
+    { name: "Coal India Ltd", region: "Eastern" },
+    { name: "Singareni Collieries", region: "Southern" },
+    { name: "Western Coalfields", region: "Western" },
+    { name: "Northern Coalfields", region: "Northern" },
+    { name: "Mahanadi Coalfields", region: "Central" }
+  ];
+  const companyRatios = {
+    "Coal India Ltd": 0.50,
+    "Singareni Collieries": 1.0,
+    "Western Coalfields": 1.0,
+    "Northern Coalfields": 1.0,
+    "Mahanadi Coalfields": 1.0
+  };
+  const years = emissionsData.map(r => r.Year);
+  const regionData = {};
+  regions.forEach(region => {
+    regionData[region] = emissionsData.map(d => d[region]);
+  });
+  const companyData = {
+    "Coal India Ltd": emissionsData.map(d => Math.round(d["Eastern"] * companyRatios["Coal India Ltd"])),
+    "Singareni Collieries": emissionsData.map(d => Math.round(d["Southern"] * companyRatios["Singareni Collieries"])),
+    "Western Coalfields": emissionsData.map(d => Math.round(d["Western"] * companyRatios["Western Coalfields"])),
+    "Northern Coalfields": emissionsData.map(d => Math.round(d["Northern"] * companyRatios["Northern Coalfields"])),
+    "Mahanadi Coalfields": emissionsData.map(d => Math.round(d["Central"] * companyRatios["Mahanadi Coalfields"]))
+  };
+  const recommendations = [
+    {
+      company: "Coal India Ltd", region: "Eastern",
+      actions: [
+        { text: "Upgrade to high-efficiency mining equipment", urgency: "red" },
+        { text: "Implement methane capture systems", urgency: "red" },
+        { text: "Expand afforestation around mines", urgency: "yellow" },
+        { text: "Switch to renewable energy for operations", urgency: "yellow" },
+        { text: "Enhance employee training on emission reduction", urgency: "green" }
+      ]
+    },
+    {
+      company: "Singareni Collieries", region: "Southern",
+      actions: [
+        { text: "Install real-time emission monitoring", urgency: "red" },
+        { text: "Adopt electric vehicles for transport", urgency: "yellow" },
+        { text: "Increase water spraying to reduce dust", urgency: "yellow" },
+        { text: "Promote community awareness programs", urgency: "green" },
+        { text: "Optimize blasting techniques", urgency: "green" }
+      ]
+    },
+    {
+      company: "Western Coalfields", region: "Western",
+      actions: [
+        { text: "Retrofit old machinery", urgency: "red" },
+        { text: "Increase solar panel installations", urgency: "yellow" },
+        { text: "Improve waste management", urgency: "yellow" },
+        { text: "Conduct regular emission audits", urgency: "green" },
+        { text: "Encourage employee carpooling", urgency: "green" }
+      ]
+    },
+    {
+      company: "Northern Coalfields", region: "Northern",
+      actions: [
+        { text: "Reduce flaring of methane", urgency: "red" },
+        { text: "Upgrade conveyor systems", urgency: "yellow" },
+        { text: "Expand green belt development", urgency: "yellow" },
+        { text: "Promote rainwater harvesting", urgency: "green" },
+        { text: "Switch to LED lighting", urgency: "green" }
+      ]
+    },
+    {
+      company: "Mahanadi Coalfields", region: "Central",
+      actions: [
+        { text: "Adopt carbon capture technology", urgency: "red" },
+        { text: "Increase use of biofuels", urgency: "yellow" },
+        { text: "Enhance mine reclamation", urgency: "yellow" },
+        { text: "Implement energy audits", urgency: "green" },
+        { text: "Promote cycling for short commutes", urgency: "green" }
+      ]
+    }
+  ];
+  const chartColors = [
+    "#6ee7b7", "#38bdf8", "#fbbf24", "#f472b6", "#a78bfa", "#f87171", "#34d399"
+  ];
+  let emissionsChart, comparisonChart;
+  function updateEmissionsChart(region, company, maxYear) {
+    const ctx = document.getElementById('emissionsChart').getContext('2d');
+    const labels = years.filter(y => y <= maxYear);
+    let datasets = [];
+    if (company !== "All") {
+      datasets.push({
+        label: company,
+        data: companyData[company].slice(0, labels.length),
+        backgroundColor: chartColors[0],
+        borderWidth: 1
+      });
+    } else {
+      regions.forEach((region, idx) => {
+        datasets.push({
+          label: region,
+          data: regionData[region].slice(0, labels.length),
+          backgroundColor: chartColors[idx % chartColors.length],
+          borderWidth: 1
+        });
+      });
+    }
+    if (emissionsChart) {
+      emissionsChart.data.labels = labels;
+      emissionsChart.data.datasets = datasets;
+      emissionsChart.update();
+    } else {
+      emissionsChart = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets },
+        options: {
+          responsive: false,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()} ktCO₂`
+              }
+            },
+            legend: {
+              display: true,
+              labels: { color: "#b2c2c2" }
+            }
+          },
+          interaction: { mode: 'nearest', axis: 'x', intersect: false },
+          scales: {
+            x: { stacked: true, title: { display: true, text: 'Year', color: '#b2c2c2' }, ticks: { color: '#b2c2c2' }, grid: { color: '#233447' } },
+            y: { stacked: true, title: { display: true, text: 'CO₂ Emissions (kt)', color: '#b2c2c2' }, ticks: { color: '#b2c2c2' }, grid: { color: '#233447' } }
+          }
+        }
+      });
+    }
+  }
+  function updateComparisonChart(region, company, maxYear, visibleItems) {
+    const ctx = document.getElementById('comparisonChart').getContext('2d');
+    const labels = years.filter(y => y <= maxYear);
+    let datasets = [];
+    let idx = 0;
+    visibleItems.forEach(item => {
+      let data, label;
+      if (company !== "All") {
+        data = companyData[company].slice(0, labels.length);
+        label = company;
+      } else if (region !== "All") {
+        data = companyData[item].slice(0, labels.length);
+        label = item;
+      } else {
+        data = regionData[item].slice(0, labels.length);
+        label = item;
+      }
+      let color = chartColors[idx % chartColors.length];
+      datasets.push({
+        label: label,
+        data: data,
+        borderColor: color,
+        backgroundColor: color,
+        tension: 0.25,
+        pointRadius: 2.5,
+        borderWidth: 2,
+        fill: false
+      });
+      idx++;
+    });
+    if (comparisonChart) {
+      comparisonChart.data.labels = labels;
+      comparisonChart.data.datasets = datasets;
+      comparisonChart.update();
+    } else {
+      comparisonChart = new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets },
+        options: {
+          responsive: false,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: true, labels: { color: "#b2c2c2" } },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  let val = context.parsed.y;
+                  return `${context.dataset.label}: ${val.toLocaleString()} ktCO₂`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: "Year", color: "#b2c2c2" },
+              ticks: { color: "#b2c2c2" },
+              grid: { color: "#233447" }
+            },
+            y: {
+              title: { display: true, text: "CO₂ Emissions (kt)", color: "#b2c2c2" },
+              ticks: { color: "#b2c2c2" },
+              grid: { color: "#233447" }
+            }
+          }
+        }
+      });
+    }
+  }
+  function renderRecommendations(region, company) {
+    const tbody = document.getElementById('recommendationsTable').querySelector('tbody');
+    tbody.innerHTML = '';
+    let filtered = recommendations.filter(r =>
+      (region === "All" || r.region === region) &&
+      (company === "All" || r.company === company)
+    );
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="3" style="color:#f87171;">No recommendations found for selected filters.</td></tr>`;
+      return;
+    }
+    filtered.forEach(r => {
+      let actionsHTML = '<ol class="recommendation-list">';
+      r.actions.forEach(a => {
+        let colorClass = a.urgency === "red" ? "urgency-dot urgency-red" :
+          a.urgency === "yellow" ? "urgency-dot urgency-yellow" : "urgency-dot urgency-green";
+        actionsHTML += `<li><span class="${colorClass}" title="${a.urgency.charAt(0).toUpperCase() + a.urgency.slice(1)} urgency"></span>${a.text}</li>`;
+      });
+      actionsHTML += '</ol>';
+      tbody.innerHTML += `
+      <tr>
+        <td>${r.company}</td>
+        <td>${r.region}</td>
+        <td>${actionsHTML}</td>
+      </tr>
+    `;
+    });
+  }
+  function renderToggleBtns(region, company, visibleItems, setVisible) {
+    const container = document.getElementById('toggleBtns');
+    container.innerHTML = '';
+    let items;
+    if (company !== "All") {
+      items = [company];
+    } else if (region !== "All") {
+      items = companies.filter(c => c.region === region).map(c => c.name);
+    } else {
+      items = regions;
+    }
+    items.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'toggle-btn' + (visibleItems.includes(item) ? ' active' : '');
+      btn.textContent = item;
+      btn.onclick = () => setVisible(item);
+      container.appendChild(btn);
+    });
+  }
+  let filterState = {
+    region: "All",
+    company: "All",
+    maxYear: 2025,
+    visibleItems: [...regions]
+  };
+  function updateAll() {
+    document.getElementById('yearRangeLabel').textContent = `2000–${filterState.maxYear}`;
+    updateEmissionsChart(filterState.region, filterState.company, filterState.maxYear);
+    renderToggleBtns(filterState.region, filterState.company, filterState.visibleItems, toggleVisibleItem);
+    updateComparisonChart(filterState.region, filterState.company, filterState.maxYear, filterState.visibleItems);
+    renderRecommendations(filterState.region, filterState.company);
+  }
+  function toggleVisibleItem(item) {
+    let idx = filterState.visibleItems.indexOf(item);
+    if (idx === -1) filterState.visibleItems.push(item);
+    else filterState.visibleItems.splice(idx, 1);
+    updateAll();
+  }
+  document.getElementById('regionFilter').addEventListener('change', function () {
+    filterState.region = this.value;
+    document.getElementById('companyFilter').value = "All";
+    filterState.company = "All";
+    if (filterState.region === "All") {
+      filterState.visibleItems = [...regions];
+    } else {
+      filterState.visibleItems = companies.filter(c => c.region === filterState.region).map(c => c.name);
+    }
+    updateAll();
+  });
+  document.getElementById('companyFilter').addEventListener('change', function () {
+    filterState.company = this.value;
+    if (filterState.company === "All") {
+      if (filterState.region === "All") {
+        filterState.visibleItems = [...regions];
+      } else {
+        filterState.visibleItems = companies.filter(c => c.region === filterState.region).map(c => c.name);
+      }
+    } else {
+      filterState.visibleItems = [filterState.company];
+    }
+    updateAll();
+  });
+  document.getElementById('yearRange').addEventListener('input', function () {
+    filterState.maxYear = parseInt(this.value);
+    updateAll();
+  });
+  document.getElementById('downloadPDF').addEventListener('click', function () {
+    const pdf = new window.jspdf.jsPDF('p', 'pt', 'a4');
+    pdf.setFont('helvetica');
+    pdf.setFontSize(18);
+    pdf.text("CarbonTrack Dashboard Report", 40, 40);
+    pdf.setFontSize(12);
+    pdf.text(`Region: ${filterState.region}   Company: ${filterState.company}   Year Range: 2000–${filterState.maxYear}`, 40, 65);
+    html2canvas(document.getElementById('emissionsChart').parentNode, { backgroundColor: null }).then(canvas1 => {
+      const img1 = canvas1.toDataURL('image/png');
+      pdf.addImage(img1, 'PNG', 40, 80, 500, 180);
+      pdf.text("Historical CO₂ Emissions", 40, 270);
+      html2canvas(document.getElementById('comparisonChart').parentNode, { backgroundColor: null }).then(canvas2 => {
+        const img2 = canvas2.toDataURL('image/png');
+        pdf.addImage(img2, 'PNG', 40, 290, 500, 140);
+        pdf.text("Regional Trends Comparison", 40, 440);
+        pdf.text("Improvement Recommendations", 40, 470);
+        let y = 490;
+        let filtered = recommendations.filter(r => {
+          return (filterState.region === "All" || r.region === filterState.region) &&
+            (filterState.company === "All" || r.company === filterState.company);
+        });
+        filtered.forEach(r => {
+          pdf.setFont(undefined, 'bold');
+          pdf.text(`${r.company} (${r.region})`, 50, y);
+          pdf.setFont(undefined, 'normal');
+          y += 15;
+          r.actions.forEach(a => {
+            let color = a.urgency === "red" ? [255, 94, 94] : a.urgency === "yellow" ? [255, 224, 102] : [110, 231, 183];
+            pdf.setTextColor(...color);
+            pdf.circle(55, y - 3, 3, 'F');
+            pdf.setTextColor(34, 52, 71);
+            pdf.text(a.text, 65, y);
+            y += 13;
+          });
+          y += 7;
+          pdf.setTextColor(34, 52, 71);
+        });
+        pdf.save('CarbonTrack_Dashboard_Report.pdf');
+      });
+    });
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    updateAll();
+  });
+</script>
+</body>
+</html>

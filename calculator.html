@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #16232e;
+      --bg-card: #1e2d3a;
+      --green: #6ee7b7;
+      --green-dark: #0a7d4f;
+      --yellow: #ffe066;
+      --red: #ff5e5e;
+      --text: #e6f1ef;
+      --text-muted: #b2c2c2;
+      --border: #233447;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #12201a;
+      color: #fff;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--green);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s, background 0.2s;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: var(--green);
+      color: #1a3c2e;
+    }
+    .calculator-section {
+      max-width: 480px;
+      margin: 2.5rem auto 0 auto;
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(34, 197, 94, 0.07);
+      padding: 2.5rem 2rem 2rem 2rem;
+      text-align: center;
+      border: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+    .calculator-section h2 {
+      color: var(--green);
+      margin-bottom: 1.5rem;
+      font-size: 2.1rem;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+    #calcForm {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    #calcForm input[type="text"],
+    #calcForm input[type="number"] {
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: var(--bg-dark);
+      color: var(--text);
+      transition: border 0.2s, background 0.2s;
+    }
+    #calcForm input:focus {
+      border: 1.5px solid var(--green-dark);
+      outline: none;
+      background: var(--bg-card);
+    }
+    .btn {
+      background: var(--green);
+      color: #1a3c2e;
+      border: none;
+      border-radius: 25px;
+      padding: 0.75rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+    .btn:hover {
+      background: #34d399;
+      color: #fff;
+    }
+    .live-preview {
+      background: var(--bg-dark);
+      border: 1px dashed var(--green);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--green);
+      font-size: 1.08rem;
+      min-height: 2.2rem;
+      text-align: left;
+      box-shadow: 0 1px 6px rgba(34,197,94,0.04);
+    }
+    footer {
+      background: #1a3c2e;
+      color: #b7f7e3;
+      text-align: center;
+      padding: 1.2rem 0 1rem 0;
+      margin-top: auto;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 700px) {
+      .calculator-section {
+        padding: 1.2rem 0.7rem 1rem 0.7rem;
+      }
+      nav {
+        flex-direction: column;
+        gap: 0.7rem;
+        padding: 0 1rem;
+      }
+      nav ul {
+        gap: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="calculator-section" data-aos="fade-up">
+  <h2>Coal Mine Carbon Calculator</h2>
+  <form id="calcForm" action="backend/saveData.php" method="POST" autocomplete="off">
+    <input type="text" name="mine_name" placeholder="Mine Name" required>
+    <input type="text" name="location" placeholder="Location" required>
+    <input type="number" name="coal_produced" placeholder="Coal Produced (tons)" min="0" step="any" required>
+    <input type="number" name="diesel_used" placeholder="Diesel Used (liters)" min="0" step="any" required>
+    <input type="number" name="electricity_used" placeholder="Electricity Used (kWh)" min="0" step="any" required>
+    <div id="livePreview" class="live-preview"></div>
+    <button type="submit" class="btn">Calculate & Save</button>
+  </form>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+  // Live preview calculation
+  const form = document.getElementById('calcForm');
+  const preview = document.getElementById('livePreview');
+  const COAL_FACTOR = 2.42;      // tCO2/ton (example)
+  const DIESEL_FACTOR = 2.68;    // kgCO2/liter (example)
+  const ELECTRICITY_FACTOR = 0.82; // kgCO2/kWh (example)
+
+  function updatePreview() {
+    const coal = parseFloat(form.coal_produced.value) || 0;
+    const diesel = parseFloat(form.diesel_used.value) || 0;
+    const elec = parseFloat(form.electricity_used.value) || 0;
+
+    // Emissions
+    const coalEm = coal * COAL_FACTOR; // tCO2
+    const dieselEm = diesel * DIESEL_FACTOR / 1000; // tCO2
+    const elecEm = elec * ELECTRICITY_FACTOR / 1000; // tCO2
+    const total = coalEm + dieselEm + elecEm;
+
+    if (coal || diesel || elec) {
+      preview.innerHTML = `
+        <strong>Estimated Emissions:</strong><br>
+        Coal: <b>${coalEm.toFixed(2)}</b> tCO₂<br>
+        Diesel: <b>${dieselEm.toFixed(2)}</b> tCO₂<br>
+        Electricity: <b>${elecEm.toFixed(2)}</b> tCO₂<br>
+        <span style="color:#0a7d4f;">Total: <b>${total.toFixed(2)}</b> tCO₂</span>
+      `;
+    } else {
+      preview.innerHTML = '';
+    }
+  }
+
+  form.coal_produced.addEventListener('input', updatePreview);
+  form.diesel_used.addEventListener('input', updatePreview);
+  form.electricity_used.addEventListener('input', updatePreview);
+</script>
+</body>
+</html>

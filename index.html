@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarbonTrack | Home</title>
+  <style>
+    :root {
+      --bg-dark: #16232e;
+      --bg-card: #1e2d3a;
+      --green: #6ee7b7;
+      --green-dark: #0a7d4f;
+      --yellow: #ffe066;
+      --red: #ff5e5e;
+      --text: #e6f1ef;
+      --text-muted: #b2c2c2;
+      --border: #233447;
+    }
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #12201a;
+      color: #fff;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--green);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--green);
+      background: rgba(110,231,183,0.08);
+    }
+    .hero {
+      background: linear-gradient(90deg, #1e2d3a 60%, #16232e 100%), url('assets/images/coal-green.jpg') center/cover no-repeat;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 2px 12px rgba(110,231,183,0.04);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(26,60,46,0.55);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero-content h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.7rem;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+    }
+    .hero-content h2 span {
+      color: #fff;
+      background: linear-gradient(90deg, var(--green) 60%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+    }
+    .hero-content p {
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .btn {
+      background: var(--green);
+      color: #1a3c2e;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      letter-spacing: 0.5px;
+    }
+    .btn:hover {
+      background: #34d399;
+      color: #fff;
+    }
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 3rem auto;
+      max-width: 1000px;
+      flex-wrap: wrap;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(34, 197, 94, 0.07);
+      padding: 2rem 1.5rem;
+      flex: 1 1 250px;
+      min-width: 250px;
+      max-width: 320px;
+      text-align: center;
+      transition: transform 0.18s, box-shadow 0.18s;
+      border: 1px solid var(--border);
+    }
+    .feature-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(34, 197, 94, 0.13);
+      border-color: var(--green);
+    }
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.7rem;
+      color: var(--green);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+    footer {
+      background: #1a3c2e;
+      color: #b7f7e3;
+      text-align: center;
+      padding: 1.2rem 0 1rem 0;
+      margin-top: auto;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 900px) {
+      .features {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      nav {
+        flex-direction: column;
+        gap: 0.7rem;
+        padding: 0 1rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .hero-content h2 {
+        font-size: 1.2rem;
+      }
+      .features {
+        margin: 2rem 0;
+      }
+      .feature-card {
+        padding: 1.2rem 0.7rem;
+      }
+      nav ul {
+        gap: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="awareness.html">Awareness</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <h2>Towards <span>Carbon Neutrality</span> in Indian Coal Mines</h2>
+    <p>Track emissions, plan offsets, and move towards a sustainable future.</p>
+    <a href="calculator.html" class="btn">Start Tracking</a>
+  </div>
+</section>
+<section class="features">
+  <div class="feature-card">
+    <h3>⚡ Calculator</h3>
+    <p>Quantify emissions from coal mining operations in real time.</p>
+  </div>
+  <div class="feature-card">
+    <h3>📊 Dashboard</h3>
+    <p>Analyze, compare, and visualize emission data year by year.</p>
+  </div>
+  <div class="feature-card">
+    <h3>🌱 Offsets</h3>
+    <p>Plan tree plantation, renewable adoption, and carbon credit usage.</p>
+  </div>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+</body>
+</html>

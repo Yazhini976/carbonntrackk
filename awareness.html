@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awareness | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #16232e;
+      --bg-card: #1e2d3a;
+      --green: #6ee7b7;
+      --green-dark: #0a7d4f;
+      --yellow: #ffe066;
+      --red: #ff5e5e;
+      --text: #e6f1ef;
+      --text-muted: #b2c2c2;
+      --border: #233447;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #12201a;
+      color: #fff;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--green);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--green);
+    }
+
+    .awareness-hero {
+      background: linear-gradient(90deg, #1e2d3a 60%, #16232e 100%);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 2px 12px rgba(110,231,183,0.04);
+    }
+    .awareness-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(26,60,46,0.55);
+      z-index: 1;
+    }
+    .awareness-hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      text-align: center;
+      padding: 2rem;
+      width: 100%;
+    }
+    .awareness-hero-content h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.7rem;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+    }
+    .awareness-hero-content h2 span {
+      color: #fff;
+      background: linear-gradient(90deg, var(--green) 60%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+    }
+    .awareness-hero-content p {
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .facts-section {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 3rem auto 2.5rem auto;
+      max-width: 1000px;
+      flex-wrap: wrap;
+    }
+    .fact-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(34, 197, 94, 0.07);
+      padding: 2rem 1.5rem;
+      flex: 1 1 250px;
+      min-width: 250px;
+      max-width: 320px;
+      text-align: left;
+      transition: transform 0.18s, box-shadow 0.18s;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .fact-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(34, 197, 94, 0.13);
+      border-color: var(--green);
+    }
+    .fact-title {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 0.4rem;
+    }
+    .fact-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+    .fact-source {
+      font-size: 0.92rem;
+      color: var(--green-dark);
+      margin-top: auto;
+      background: rgba(110,231,183,0.08);
+      border-radius: 0.7rem;
+      padding: 0.3rem 0.7rem;
+      margin-bottom: 0.2rem;
+      align-self: flex-start;
+    }
+
+    .tips-section {
+      max-width: 900px;
+      margin: 2rem auto 2.5rem auto;
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(110,231,183,0.08);
+      border: 1px solid var(--border);
+    }
+    .tips-section h3 {
+      color: var(--green-dark);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .tips-list {
+      list-style: disc inside;
+      color: var(--text);
+      font-size: 1.07rem;
+      padding-left: 1.2rem;
+    }
+    .tips-list li {
+      margin-bottom: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .resources-section {
+      max-width: 900px;
+      margin: 2rem auto 2.5rem auto;
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(96,165,250,0.08);
+      border: 1px solid var(--border);
+    }
+    .resources-section h3 {
+      color: var(--green);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .resources-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .resources-list li {
+      margin-bottom: 0.7rem;
+    }
+    .resources-list a {
+      color: var(--green-dark);
+      text-decoration: underline;
+      font-size: 1.02rem;
+      transition: color 0.18s;
+    }
+    .resources-list a:hover {
+      color: var(--green);
+    }
+    footer {
+      background: #12201a;
+      color: #b2c2c2;
+      text-align: center;
+      padding: 1.2rem 0 0.7rem 0;
+      font-size: 1rem;
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 700px) {
+      .facts-section {
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .awareness-hero-content h2 {
+        font-size: 1.4rem;
+      }
+      .tips-section, .resources-section {
+        padding: 1.1rem 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="awareness.html" class="active">Awareness</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="awareness-hero" data-aos="fade-down">
+  <div class="awareness-hero-content">
+    <h2>Awareness <span>& Education</span></h2>
+    <p>Learn about the impact of coal mining on the environment and discover ways to reduce your carbon footprint.</p>
+  </div>
+</section>
+
+<section class="facts-section" data-aos="fade-up">
+  <div class="fact-card">
+    <div class="fact-title">Coal Mining & CO₂ Emissions</div>
+    <div class="fact-desc">
+      Coal mining and combustion are responsible for over <b>40%</b> of global carbon dioxide emissions from energy use.
+    </div>
+    <div class="fact-source">Source: IEA, 2023</div>
+  </div>
+  <div class="fact-card">
+    <div class="fact-title">India's Coal Dependency</div>
+    <div class="fact-desc">
+      India is the world's <b>second largest</b> coal producer and consumer, with coal accounting for about <b>70%</b> of its electricity generation.
+    </div>
+    <div class="fact-source">Source: Ministry of Coal, 2023</div>
+  </div>
+  <div class="fact-card">
+    <div class="fact-title">Environmental Impact</div>
+    <div class="fact-desc">
+      Coal mining leads to deforestation, air and water pollution, and loss of biodiversity, affecting both people and wildlife.
+    </div>
+    <div class="fact-source">Source: UNEP, 2022</div>
+  </div>
+  <div class="fact-card">
+    <div class="fact-title">Health Risks</div>
+    <div class="fact-desc">
+      Air pollution from coal mining and burning causes respiratory diseases and is linked to thousands of premature deaths annually in India.
+    </div>
+    <div class="fact-source">Source: Lancet, 2021</div>
+  </div>
+</section>
+
+<section class="tips-section" data-aos="fade-up">
+  <h3>How You Can Help Reduce Emissions</h3>
+  <ul class="tips-list">
+    <li>Switch off lights and equipment when not in use to save electricity.</li>
+    <li>Promote and adopt renewable energy sources like solar and wind.</li>
+    <li>Support afforestation and tree plantation drives in your community.</li>
+    <li>Practice and encourage energy efficiency at home and work.</li>
+    <li>Spread awareness about the environmental impact of coal mining.</li>
+    <li>Opt for public transport, carpooling, or cycling to reduce fossil fuel use.</li>
+    <li>Participate in local clean-up and conservation initiatives.</li>
+  </ul>
+</section>
+
+<section class="resources-section" data-aos="fade-up">
+  <h3>Learn More & Take Action</h3>
+  <ul class="resources-list">
+    <li><a href="https://www.iea.org/reports/coal-2023" target="_blank" rel="noopener">IEA: Coal 2023 Report</a></li>
+    <li><a href="https://moef.gov.in/en/" target="_blank" rel="noopener">Ministry of Environment, Forest and Climate Change (India)</a></li>
+    <li><a href="https://www.unep.org/explore-topics/energy/what-we-do/coal" target="_blank" rel="noopener">UNEP: Coal and the Environment</a></li>
+    <li><a href="https://energyswaminathan.com/coal-mining-india-facts/" target="_blank" rel="noopener">Coal Mining in India: Key Facts</a></li>
+    <li><a href="https://www.cseindia.org/" target="_blank" rel="noopener">Centre for Science and Environment (CSE)</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+</body>
+</html>

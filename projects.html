@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #16232e;
+      --bg-card: #1e2d3a;
+      --green: #6ee7b7;
+      --green-dark: #0a7d4f;
+      --yellow: #ffe066;
+      --red: #ff5e5e;
+      --text: #e6f1ef;
+      --text-muted: #b2c2c2;
+      --border: #233447;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #12201a;
+      color: #fff;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--green);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--green);
+    }
+    .dashboard-hero {
+      background: linear-gradient(90deg, var(--bg-card) 60%, var(--bg-dark) 100%);
+      padding: 2.5rem 0 1.5rem 0;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(110,231,183,0.04);
+    }
+    .dashboard-hero h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.7rem;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+    }
+    .dashboard-hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 400;
+    }
+    .dashboard-projects-list {
+      max-width: 1100px;
+      margin: 2rem auto 2.5rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      padding: 0 1rem;
+    }
+    .dashboard-project-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(34, 197, 94, 0.07);
+      padding: 2rem 1.5rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: transform 0.18s, box-shadow 0.18s;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .dashboard-project-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(34, 197, 94, 0.13);
+      border-color: var(--green);
+    }
+    .dashboard-project-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.2px;
+    }
+    .dashboard-project-meta {
+      font-size: 0.98rem;
+      color: var(--green-dark);
+      margin-bottom: 0.7rem;
+    }
+    .dashboard-project-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      font-weight: 400;
+    }
+    .dashboard-project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .dashboard-project-tag {
+      background: #193c2e;
+      color: var(--green);
+      font-size: 0.92rem;
+      padding: 0.18rem 0.7rem;
+      border-radius: 1rem;
+      font-weight: 500;
+      border: 1px solid var(--green-dark);
+    }
+    .dashboard-project-impact {
+      font-size: 0.98rem;
+      color: var(--yellow);
+      margin-top: auto;
+      background: #1e2d3a;
+      border-radius: 0.7rem;
+      padding: 0.4rem 0.8rem;
+      margin-bottom: 0.2rem;
+      font-weight: 500;
+    }
+    .dashboard-project-link {
+      margin-top: 0.7rem;
+      color: #1a3c2e;
+      background: var(--green);
+      padding: 0.38rem 1.1rem;
+      border-radius: 1.2rem;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: background 0.18s, color 0.18s;
+      display: inline-block;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      letter-spacing: 0.5px;
+    }
+    .dashboard-project-link:hover {
+      background: #34d399;
+      color: #fff;
+    }
+    @media (max-width: 700px) {
+      .dashboard-projects-list {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .dashboard-hero h2 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="awareness.html">Awareness</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="dashboard-hero" data-aos="fade-down">
+  <h2>Featured Carbon Offset & Sustainability Projects</h2>
+  <p>Explore real-world initiatives making Indian coal mining greener and more sustainable.<br>
+    <span style="color:var(--green-dark);font-weight:500;">Tree plantation, renewable energy, and verified carbon credits in action.</span>
+  </p>
+</section>
+<section class="dashboard-projects-list">
+  <!-- Project 1 -->
+  <div class="dashboard-project-card" data-aos="fade-up">
+    <div class="dashboard-project-title">Dhanbad Green Belt Afforestation</div>
+    <div class="dashboard-project-meta">Jharkhand · 2022–2025</div>
+    <div class="dashboard-project-tags">
+      <span class="dashboard-project-tag">Tree Plantation</span>
+      <span class="dashboard-project-tag">Community</span>
+      <span class="dashboard-project-tag">Biodiversity</span>
+    </div>
+    <div class="dashboard-project-desc">
+      Over 120,000 native trees planted on reclaimed coal mine land, improving air quality and providing local jobs. Community-led maintenance ensures long-term survival and carbon sequestration.
+    </div>
+    <div class="dashboard-project-impact">
+      Estimated Offset: <b>2,400 tCO₂/year</b>
+    </div>
+    <a class="dashboard-project-link" href="https://www.example.com/dhanbad-afforestation" target="_blank" rel="noopener">Learn More</a>
+  </div>
+  <!-- Project 2 -->
+  <div class="dashboard-project-card" data-aos="fade-up" data-aos-delay="100">
+    <div class="dashboard-project-title">Solar Power for Mine Operations</div>
+    <div class="dashboard-project-meta">Chhattisgarh · 2023–Ongoing</div>
+    <div class="dashboard-project-tags">
+      <span class="dashboard-project-tag">Renewable Energy</span>
+      <span class="dashboard-project-tag">Solar</span>
+      <span class="dashboard-project-tag">Emission Reduction</span>
+    </div>
+    <div class="dashboard-project-desc">
+      5 MW solar plant installed to power coal handling and water pumping, reducing grid electricity use and cutting operational emissions by 4,000 tCO₂ annually.
+    </div>
+    <div class="dashboard-project-impact">
+      Estimated Offset: <b>4,000 tCO₂/year</b>
+    </div>
+    <a class="dashboard-project-link" href="https://www.example.com/solar-mine" target="_blank" rel="noopener">Learn More</a>
+  </div>
+  <!-- Project 3 -->
+  <div class="dashboard-project-card" data-aos="fade-up" data-aos-delay="200">
+    <div class="dashboard-project-title">Methane Capture & Utilization</div>
+    <div class="dashboard-project-meta">West Bengal · 2021–2024</div>
+    <div class="dashboard-project-tags">
+      <span class="dashboard-project-tag">Methane Capture</span>
+      <span class="dashboard-project-tag">Clean Energy</span>
+      <span class="dashboard-project-tag">Innovation</span>
+    </div>
+    <div class="dashboard-project-desc">
+      Capturing methane from underground mines and using it for local power generation, preventing potent greenhouse gas release and providing clean energy to nearby villages.
+    </div>
+    <div class="dashboard-project-impact">
+      Estimated Offset: <b>1,800 tCO₂e/year</b>
+    </div>
+    <a class="dashboard-project-link" href="https://www.example.com/methane-capture" target="_blank" rel="noopener">Learn More</a>
+  </div>
+  <!-- Project 4 -->
+  <div class="dashboard-project-card" data-aos="fade-up" data-aos-delay="300">
+    <div class="dashboard-project-title">Certified Carbon Credit Program</div>
+    <div class="dashboard-project-meta">Pan-India · 2020–Ongoing</div>
+    <div class="dashboard-project-tags">
+      <span class="dashboard-project-tag">Carbon Credits</span>
+      <span class="dashboard-project-tag">Verification</span>
+      <span class="dashboard-project-tag">Offset</span>
+    </div>
+    <div class="dashboard-project-desc">
+      Aggregating emission reductions from multiple mines and registering them under the Verified Carbon Standard (VCS), enabling companies to purchase high-quality, traceable carbon credits.
+    </div>
+    <div class="dashboard-project-impact">
+      Credits Issued: <b>15,000+ tCO₂</b>
+    </div>
+    <a class="dashboard-project-link" href="https://www.example.com/carbon-credits" target="_blank" rel="noopener">Learn More</a>
+  </div>
+  <!-- Project 5 -->
+  <div class="dashboard-project-card" data-aos="fade-up" data-aos-delay="400">
+    <div class="dashboard-project-title">Mine Water Reuse & Wetland Creation</div>
+    <div class="dashboard-project-meta">Odisha · 2022–2026</div>
+    <div class="dashboard-project-tags">
+      <span class="dashboard-project-tag">Water Management</span>
+      <span class="dashboard-project-tag">Wetlands</span>
+      <span class="dashboard-project-tag">Co-benefits</span>
+    </div>
+    <div class="dashboard-project-desc">
+      Transforming mine discharge areas into wetlands, improving water quality, supporting biodiversity, and sequestering additional carbon in wetland biomass.
+    </div>
+    <div class="dashboard-project-impact">
+      Estimated Offset: <b>600 tCO₂/year</b>
+    </div>
+    <a class="dashboard-project-link" href="https://www.example.com/wetland-mine" target="_blank" rel="noopener">Learn More</a>
+  </div>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+</body>
+</html>

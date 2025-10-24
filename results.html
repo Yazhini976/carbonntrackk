@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f8f6;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #1a3c2e;
+      color: #fff;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: #6ee7b7;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    nav ul li a:hover {
+      background: #6ee7b7;
+      color: #1a3c2e;
+    }
+    .results-section {
+      max-width: 700px;
+      margin: 2.5rem auto 2rem auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(34,60,80,0.07);
+      padding: 2.5rem 2rem 2rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .results-section h2 {
+      text-align: center;
+      color: #1a3c2e;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    #resultSummary {
+      background: #e6f9f0;
+      border-left: 5px solid #0a7d4f;
+      padding: 1.2rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      color: #1a3c2e;
+    }
+    #resultChart {
+      display: block;
+      margin: 0 auto 2rem auto;
+      background: #f8fdfa;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px rgba(34,60,80,0.05);
+      max-width: 100%;
+    }
+    .suggestions {
+      background: #f4f8f6;
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 6px rgba(34,60,80,0.04);
+    }
+    .suggestions h3 {
+      color: #0a7d4f;
+      margin-bottom: 0.7rem;
+      font-size: 1.2rem;
+    }
+    .suggestions ul {
+      margin-left: 1.2rem;
+      color: #222;
+    }
+    .btn {
+      display: inline-block;
+      background: #0a7d4f;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 0.7rem 1.5rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(34,60,80,0.07);
+    }
+    .btn:hover {
+      background: #1a3c2e;
+    }
+    footer {
+      background: #1a3c2e;
+      color: #b7f7e3;
+      text-align: center;
+      padding: 1.2rem 0 1rem 0;
+      margin-top: auto;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+    @media (max-width: 900px) {
+      .results-section {
+        padding: 1.5rem 0.7rem 1.2rem 0.7rem;
+      }
+      nav {
+        flex-direction: column;
+        gap: 0.7rem;
+        padding: 0 1rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .results-section h2 {
+        font-size: 1.3rem;
+      }
+      .results-section {
+        margin: 1.2rem 0.2rem;
+      }
+      nav ul {
+        gap: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="results-section" data-aos="fade-up">
+  <h2>Emission Results</h2>
+  <div id="resultSummary">
+    <!-- Emission summary will be loaded here -->
+    <strong>Mine Name:</strong> <span id="mineName">-</span><br>
+    <strong>Location:</strong> <span id="location">-</span><br>
+    <strong>Coal Produced:</strong> <span id="coalProduced">-</span> tons<br>
+    <strong>Diesel Used:</strong> <span id="dieselUsed">-</span> liters<br>
+    <strong>Electricity Used:</strong> <span id="electricityUsed">-</span> kWh<br>
+    <hr style="margin: 0.7rem 0;">
+    <strong>Coal Emissions:</strong> <span id="coalEm">-</span> tCO₂<br>
+    <strong>Diesel Emissions:</strong> <span id="dieselEm">-</span> tCO₂<br>
+    <strong>Electricity Emissions:</strong> <span id="elecEm">-</span> tCO₂<br>
+    <span style="color:#0a7d4f;font-weight:bold;">Total Emissions: <span id="totalEm">-</span> tCO₂</span>
+  </div>
+  <canvas id="resultChart" width="400" height="200"></canvas>
+  <div class="suggestions">
+    <h3>Suggestions for Emission Reduction</h3>
+    <ul>
+      <li>Switch to renewable electricity sources where possible.</li>
+      <li>Optimize diesel usage with efficient machinery.</li>
+      <li>Implement afforestation and offset projects.</li>
+    </ul>
+  </div>
+  <button class="btn" id="downloadPDF">Download PDF Report</button>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init();
+
+// Example: Load data from localStorage (simulate backend for demo)
+function loadResults() {
+  // Try to get from localStorage (simulate)
+  let data = localStorage.getItem('lastEmissionResult');
+  if (!data) {
+    // Demo fallback
+    data = JSON.stringify({
+      mine_name: "Demo Mine",
+      location: "Jharkhand",
+      coal_produced: 10000,
+      diesel_used: 5000,
+      electricity_used: 20000
+    });
+  }
+  const result = JSON.parse(data);
+
+  // Emission factors
+  const COAL_FACTOR = 2.42;      // tCO2/ton
+  const DIESEL_FACTOR = 2.68;    // kgCO2/liter
+  const ELECTRICITY_FACTOR = 0.82; // kgCO2/kWh
+
+  // Calculations
+  const coalEm = result.coal_produced * COAL_FACTOR; // tCO2
+  const dieselEm = result.diesel_used * DIESEL_FACTOR / 1000; // tCO2
+  const elecEm = result.electricity_used * ELECTRICITY_FACTOR / 1000; // tCO2
+  const total = coalEm + dieselEm + elecEm;
+
+  // Fill summary
+  document.getElementById('mineName').textContent = result.mine_name;
+  document.getElementById('location').textContent = result.location;
+  document.getElementById('coalProduced').textContent = result.coal_produced;
+  document.getElementById('dieselUsed').textContent = result.diesel_used;
+  document.getElementById('electricityUsed').textContent = result.electricity_used;
+  document.getElementById('coalEm').textContent = coalEm.toFixed(2);
+  document.getElementById('dieselEm').textContent = dieselEm.toFixed(2);
+  document.getElementById('elecEm').textContent = elecEm.toFixed(2);
+  document.getElementById('totalEm').textContent = total.toFixed(2);
+
+  // Draw chart
+  drawChart(coalEm, dieselEm, elecEm);
+}
+
+function drawChart(coalEm, dieselEm, elecEm) {
+  const ctx = document.getElementById('resultChart').getContext('2d');
+  if (window.resultPieChart) window.resultPieChart.destroy();
+  window.resultPieChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Coal', 'Diesel', 'Electricity'],
+      datasets: [{
+        data: [coalEm, dieselEm, elecEm],
+        backgroundColor: [
+          '#1a3c2e',
+          '#fbbf24',
+          '#0a7d4f'
+        ],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom'
+        }
+      },
+      cutout: '65%',
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  });
+}
+
+// PDF Download
+document.addEventListener('DOMContentLoaded', function() {
+  loadResults();
+
+  document.getElementById('downloadPDF').addEventListener('click', function() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFontSize(18);
+    doc.text("Carbon Emission Report", 14, 18);
+    doc.setFontSize(12);
+    doc.text("Mine Name: " + document.getElementById('mineName').textContent, 14, 30);
+    doc.text("Location: " + document.getElementById('location').textContent, 14, 38);
+    doc.text("Coal Produced: " + document.getElementById('coalProduced').textContent + " tons", 14, 46);
+    doc.text("Diesel Used: " + document.getElementById('dieselUsed').textContent + " liters", 14, 54);
+    doc.text("Electricity Used: " + document.getElementById('electricityUsed').textContent + " kWh", 14, 62);
+
+    doc.setFontSize(14);
+    doc.text("Emissions Breakdown:", 14, 76);
+    doc.setFontSize(12);
+    doc.text("Coal Emissions: " + document.getElementById('coalEm').textContent + " tCO₂", 14, 84);
+    doc.text("Diesel Emissions: " + document.getElementById('dieselEm').textContent + " tCO₂", 14, 92);
+    doc.text("Electricity Emissions: " + document.getElementById('elecEm').textContent + " tCO₂", 14, 100);
+    doc.setFontSize(13);
+    doc.setTextColor(10, 125, 79);
+    doc.text("Total Emissions: " + document.getElementById('totalEm').textContent + " tCO₂", 14, 112);
+    doc.setTextColor(34,34,34);
+
+    doc.setFontSize(13);
+    doc.text("Suggestions for Emission Reduction:", 14, 128);
+    doc.setFontSize(11);
+    doc.text("- Switch to renewable electricity sources where possible.", 16, 136);
+    doc.text("- Optimize diesel usage with efficient machinery.", 16, 144);
+    doc.text("- Implement afforestation and offset projects.", 16, 152);
+
+    doc.save("carbon_emission_report.pdf");
+  });
+});
+</script>
+</body>
+</html>
+

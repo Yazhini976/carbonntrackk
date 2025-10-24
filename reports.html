@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #16232e;
+      --bg-card: #1e2d3a;
+      --green: #6ee7b7;
+      --green-dark: #0a7d4f;
+      --yellow: #ffe066;
+      --red: #ff5e5e;
+      --text: #e6f1ef;
+      --text-muted: #b2c2c2;
+      --border: #233447;
+    }
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #12201a;
+      color: #fff;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--green);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--green);
+    }
+    /* Example card styling for reports page */
+    .report-section {
+      max-width: 1000px;
+      margin: 2.5rem auto 2rem auto;
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(34, 197, 94, 0.07);
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--border);
+    }
+    .report-section h2 {
+      color: var(--green);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+    .report-section p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      background: var(--green);
+      color: #1a3c2e;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      letter-spacing: 0.5px;
+    }
+    .btn:hover {
+      background: #34d399;
+      color: #fff;
+    }
+    @media (max-width: 900px) {
+      nav {
+        flex-direction: column;
+        gap: 0.7rem;
+        padding: 0 1rem;
+      }
+      .report-section {
+        padding: 1.5rem 0.7rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .report-section h2 {
+        font-size: 1.2rem;
+      }
+      nav ul {
+        gap: 0.7rem;
+      }
+    }
+  </style>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f8f6;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #1a3c2e;
+      color: #fff;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: #6ee7b7;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: #6ee7b7;
+    }
+    .reports-hero {
+      background: linear-gradient(90deg, #e0f7ef 60%, #f4f8f6 100%);
+      padding: 2.5rem 0 1.5rem 0;
+      text-align: center;
+    }
+    .reports-hero h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1a3c2e;
+      margin-bottom: 0.7rem;
+    }
+    .reports-hero p {
+      font-size: 1.15rem;
+      color: #444;
+      margin-bottom: 0.5rem;
+    }
+    .reports-list {
+      max-width: 1100px;
+      margin: 2rem auto 2.5rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      padding: 0 1rem;
+    }
+    .report-card {
+      background: #fff;
+      border-radius: 1.1rem;
+      box-shadow: 0 2px 12px rgba(110,231,183,0.08);
+      padding: 1.5rem 1.2rem 1.2rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: box-shadow 0.2s;
+      border-left: 6px solid #60a5fa;
+      position: relative;
+    }
+    .report-card:hover {
+      box-shadow: 0 6px 24px rgba(96,165,250,0.18);
+    }
+    .report-title {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: #1a3c2e;
+      margin-bottom: 0.4rem;
+    }
+    .report-meta {
+      font-size: 0.98rem;
+      color: #0a7d4f;
+      margin-bottom: 0.7rem;
+    }
+    .report-desc {
+      font-size: 1.05rem;
+      color: #333;
+      margin-bottom: 0.8rem;
+    }
+    .report-link {
+      margin-top: 0.7rem;
+      color: #fff;
+      background: #0a7d4f;
+      padding: 0.38rem 1.1rem;
+      border-radius: 1.2rem;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 500;
+      transition: background 0.18s;
+      display: inline-block;
+    }
+    .report-link:hover {
+      background: #1a3c2e;
+    }
+    @media (max-width: 700px) {
+      .reports-list {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .reports-hero h2 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="awareness.html">Awareness</a></li>
+      <li><a href="offset.html">Offset</a></li>
+      <li><a href="reports.html" class="active">Reports</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="reports-hero" data-aos="fade-down">
+  <h2>Key Reports & Publications</h2>
+  <p>
+    Explore essential reports, research, and publications on carbon emissions, climate change, and sustainability in India and globally.
+  </p>
+</section>
+
+<section class="reports-list" data-aos="fade-up">
+  <div class="report-card">
+    <div class="report-title">India: Third Biennial Update Report to UNFCCC (2021)</div>
+    <div class="report-meta">Ministry of Environment, Forest and Climate Change</div>
+    <div class="report-desc">
+      India's official update on greenhouse gas emissions, mitigation actions, and progress towards climate goals under the Paris Agreement.
+    </div>
+    <a class="report-link" href="https://unfccc.int/documents/273517" target="_blank" rel="noopener">View Report</a>
+  </div>
+  <div class="report-card">
+    <div class="report-title">IEA: CO₂ Emissions in India 2023</div>
+    <div class="report-meta">International Energy Agency</div>
+    <div class="report-desc">
+      Latest data and analysis on India's energy-related CO₂ emissions, sectoral trends, and policy implications.
+    </div>
+    <a class="report-link" href="https://www.iea.org/reports/co2-emissions-in-india-2023" target="_blank" rel="noopener">View Report</a>
+  </div>
+  <div class="report-card">
+    <div class="report-title">India State of Forest Report 2021</div>
+    <div class="report-meta">Forest Survey of India</div>
+    <div class="report-desc">
+      Comprehensive assessment of India's forest cover, carbon stock, and the role of forests in climate mitigation.
+    </div>
+    <a class="report-link" href="https://fsi.nic.in/isfr-2021/chapter-1.pdf" target="_blank" rel="noopener">View Report</a>
+  </div>
+  <div class="report-card">
+    <div class="report-title">UNEP Emissions Gap Report 2023</div>
+    <div class="report-meta">United Nations Environment Programme</div>
+    <div class="report-desc">
+      Global assessment of the gap between current emissions and the reductions needed to meet climate targets.
+    </div>
+    <a class="report-link" href="https://www.unep.org/resources/emissions-gap-report-2023" target="_blank" rel="noopener">View Report</a>
+  </div>
+  <div class="report-card">
+    <div class="report-title">India Cooling Action Plan (ICAP)</div>
+    <div class="report-meta">Ministry of Environment, Forest and Climate Change</div>
+    <div class="report-desc">
+      India's strategy to reduce emissions from the cooling sector and promote sustainable cooling solutions.
+    </div>
+    <a class="report-link" href="https://moef.gov.in/wp-content/uploads/2019/03/INDIA-COOLING-ACTION-PLAN-e-circulation-version080319.pdf" target="_blank" rel="noopener">View Report</a>
+  </div>
+  <div class="report-card">
+    <div class="report-title">IPCC Sixth Assessment Report (AR6) Synthesis</div>
+    <div class="report-meta">Intergovernmental Panel on Climate Change</div>
+    <div class="report-desc">
+      The latest global scientific consensus on climate change, impacts, and mitigation pathways.
+    </div>
+    <a class="report-link" href="https://www.ipcc.ch/report/ar6/syr/" target="_blank" rel="noopener">View Report</a>
+  </div>
+  <div class="report-card">
+    <div class="report-title">CSE: State of India’s Environment 2023</div>
+    <div class="report-meta">Centre for Science and Environment</div>
+    <div class="report-desc">
+      Annual review of India's environmental performance, including air quality, emissions, and climate action.
+    </div>
+    <a class="report-link" href="https://www.cseindia.org/state-of-india-s-environment-2023-in-figures-11738" target="_blank" rel="noopener">View Report</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+</body>
+</html>
+<style>
+  :root {
+    --bg-dark: #16232e;
+    --bg-card: #1e2d3a;
+    --green: #6ee7b7;
+    --green-dark: #0a7d4f;
+    --yellow: #ffe066;
+    --red: #ff5e5e;
+    --text: #e6f1ef;
+    --text-muted: #b2c2c2;
+    --border: #233447;
+  }
+  body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #12201a;
+    color: #fff;
+    padding: 0.5rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+  }
+  .logo {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  .logo span {
+    color: var(--green);
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+  }
+  nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover, nav ul li a.active {
+    color: var(--green);
+  }
+  .reports-hero {
+    background: linear-gradient(90deg, #1e2d3a 60%, #16232e 100%);
+    padding: 2.5rem 0 1.5rem 0;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(110,231,183,0.04);
+  }
+  .reports-hero h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 0.7rem;
+  }
+  .reports-hero p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .reports-list {
+    max-width: 1100px;
+    margin: 2rem auto 2.5rem auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+  .report-card {
+    background: var(--bg-card);
+    border-radius: 1.1rem;
+    box-shadow: 0 2px 12px rgba(110,231,183,0.08);
+    padding: 1.5rem 1.2rem 1.2rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-left: 6px solid var(--green);
+    position: relative;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .report-card:hover {
+    box-shadow: 0 6px 24px rgba(110,231,183,0.18);
+    border-left: 6px solid var(--green-dark);
+  }
+  .report-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 0.4rem;
+  }
+  .report-meta {
+    font-size: 0.98rem;
+    color: var(--yellow);
+    margin-bottom: 0.7rem;
+  }
+  .report-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+  }
+  .report-link {
+    margin-top: 0.7rem;
+    color: #fff;
+    background: var(--green-dark);
+    padding: 0.38rem 1.1rem;
+    border-radius: 1.2rem;
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 500;
+    transition: background 0.18s;
+    display: inline-block;
+  }
+  .report-link:hover {
+    background: var(--green);
+    color: #1a3c2e;
+  }
+  footer {
+    background: #12201a;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 1.2rem 0 0.7rem 0;
+    margin-top: auto;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  @media (max-width: 700px) {
+    .reports-list {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+    .reports-hero h2 {
+      font-size: 1.4rem;
+    }
+  }
+</style>

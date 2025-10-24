@@ -1,0 +1,1021 @@
+/*
+==========================
+coal-carbon-app/
+│── index.html
+│── calculator.html
+│── results.html
+│── dashboard.html
+│── offset.html
+│── projects.html
+│── awareness.html
+│── reports.html
+│── css/style.css
+│── js/script.js
+│── backend/
+│    ├── db.php
+│    ├── saveData.php
+│    ├── fetchReport.php
+│    ├── fetchReports.php
+│    ├── purchaseCredit.php
+│    └── auditLog.php
+│── assets/images/
+│    ├── coal-green.jpg
+│    └── icons/
+│── assets/aos/
+│── database/schema.sql
+==========================
+*/
+
+/* ---------- index.html ---------- */
+const index_html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarbonTrack | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="awareness.html">Awareness</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="hero" style="background-image:url('assets/images/coal-green.jpg');">
+  <div class="hero-content" data-aos="fade-up">
+    <h2>Towards <span>Carbon Neutrality</span> in Indian Coal Mines</h2>
+    <p>Track emissions, plan offsets, and move towards a sustainable future.</p>
+    <a href="calculator.html" class="btn">Start Tracking</a>
+  </div>
+</section>
+<section class="features">
+  <div class="feature-card" data-aos="fade-right">
+    <h3>⚡ Calculator</h3>
+    <p>Quantify emissions from coal mining operations in real time.</p>
+  </div>
+  <div class="feature-card" data-aos="fade-up">
+    <h3>📊 Dashboard</h3>
+    <p>Analyze, compare, and visualize emission data year by year.</p>
+  </div>
+  <div class="feature-card" data-aos="fade-left">
+    <h3>🌱 Offsets</h3>
+    <p>Plan tree plantation, renewable adoption, and carbon credit usage.</p>
+  </div>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/script.js"></script>
+<script>AOS.init();</script>
+</body>
+</html>
+`;
+
+/* ---------- calculator.html ---------- */
+const calculator_html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="calculator-section" data-aos="fade-up">
+  <h2>Coal Mine Carbon Calculator</h2>
+  <form id="calcForm" action="backend/saveData.php" method="POST">
+    <input type="text" name="mine_name" placeholder="Mine Name" required>
+    <input type="text" name="location" placeholder="Location" required>
+    <input type="number" name="coal_produced" placeholder="Coal Produced (tons)" required>
+    <input type="number" name="diesel_used" placeholder="Diesel Used (liters)" required>
+    <input type="number" name="electricity_used" placeholder="Electricity Used (kWh)" required>
+    <div id="livePreview" class="live-preview"></div>
+    <button type="submit" class="btn">Calculate & Save</button>
+  </form>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/script.js"></script>
+<script>AOS.init();</script>
+</body>
+</html>
+`;
+
+/* ---------- results.html ---------- */
+const results_html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="results-section" data-aos="fade-up">
+  <h2>Emission Results</h2>
+  <div id="resultSummary"></div>
+  <canvas id="resultChart" width="400" height="200"></canvas>
+  <div class="suggestions">
+    <h3>Suggestions for Emission Reduction</h3>
+    <ul>
+      <li>Switch to renewable electricity sources where possible.</li>
+      <li>Optimize diesel usage with efficient machinery.</li>
+      <li>Implement afforestation and offset projects.</li>
+    </ul>
+  </div>
+  <button class="btn" id="downloadPDF">Download PDF Report</button>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/script.js"></script>
+<script>AOS.init();</script>
+</body>
+</html>
+`;
+
+/* ---------- dashboard.html ---------- */
+const dashboard_html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="dashboard-section" data-aos="fade-up">
+  <h2>Emissions Dashboard</h2>
+  <div class="dashboard-filters">
+    <select id="mineFilter">
+      <option value="">All Mines</option>
+    </select>
+    <select id="yearFilter">
+      <option value="">All Years</option>
+    </select>
+    <select id="regionFilter">
+      <option value="">All Regions</option>
+    </select>
+  </div>
+  <div class="dashboard-charts">
+    <canvas id="emissionTrendChart"></canvas>
+    <canvas id="intensityChart"></canvas>
+  </div>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/script.js"></script>
+<script>AOS.init();</script>
+</body>
+</html>
+`;
+
+/* ---------- offset.html ---------- */
+const offset_html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offsets | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html">Offsets</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="offset-section" data-aos="fade-up">
+  <h2>Carbon Offset Projects</h2>
+  <div id="offsetProjects" class="offset-cards"></div>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/script.js"></script>
+<script>AOS.init();</script>
+</body>
+</html>
+`;
+
+/* ---------- projects.html ---------- */
+const projects_html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projects.html">Projects</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="projects-section" data-aos="fade-up">
+  <h2>Offset Project Marketplace</h2>
+  <div id="projectMarketplace" class="project-cards"></div>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/script.js"></script>
+<script>AOS.init();</script>
+</body>
+</html>
+`;
+
+/* ---------- awareness.html ---------- */
+const awareness_html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awareness | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="awareness.html">Awareness</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="awareness-section" data-aos="fade-up">
+  <h2>Pathways to Carbon Neutrality</h2>
+  <div class="awareness-cards">
+    <div class="awareness-card" data-aos="fade-right">
+      <img src="assets/images/icons/renewable.png" alt="Renewable">
+      <h3>Adopt Renewables</h3>
+      <p>Switch to solar and wind energy to reduce grid emissions.</p>
+    </div>
+    <div class="awareness-card" data-aos="fade-up">
+      <img src="assets/images/icons/afforestation.png" alt="Afforestation">
+      <h3>Afforestation</h3>
+      <p>Plant trees and restore degraded land to sequester carbon.</p>
+    </div>
+    <div class="awareness-card" data-aos="fade-left">
+      <img src="assets/images/icons/efficiency.png" alt="Efficiency">
+      <h3>Efficiency</h3>
+      <p>Upgrade to energy-efficient equipment and optimize operations.</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/script.js"></script>
+<script>AOS.init();</script>
+</body>
+</html>
+`;
+
+/* ---------- reports.html ---------- */
+const reports_html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="reports-section" data-aos="fade-up">
+  <h2>Emission Reports</h2>
+  <div id="reportsList"></div>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/script.js"></script>
+<script>AOS.init();</script>
+</body>
+</html>
+`;
+
+/* ---------- css/style.css ---------- */
+const style_css = `
+body {
+  background: #181f1c;
+  color: #e0ffe0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+header {
+  background: #101613;
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 8px #000a;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 2rem;
+}
+.logo {
+  font-size: 2rem;
+  color: #aaffaa;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.logo span {
+  color: #3cff3c;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+nav ul li a {
+  color: #e0ffe0;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+nav ul li a:hover {
+  color: #3cff3c;
+}
+.hero {
+  min-height: 60vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-content {
+  background: rgba(24,31,28,0.85);
+  padding: 2rem 3rem;
+  border-radius: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 32px #000a;
+}
+.hero-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.hero-content h2 span {
+  color: #3cff3c;
+}
+.hero-content .btn {
+  margin-top: 1.5rem;
+}
+.btn {
+  background: linear-gradient(90deg, #3cff3c 60%, #1e7f1e 100%);
+  color: #181f1c;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 0 2px 8px #0006;
+}
+.btn:hover {
+  background: linear-gradient(90deg, #1e7f1e 60%, #3cff3c 100%);
+  color: #fff;
+}
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 3rem auto;
+  max-width: 1000px;
+}
+.feature-card {
+  background: #232d26;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 2px 16px #0005;
+  text-align: center;
+  flex: 1;
+  min-width: 220px;
+  transition: transform 0.2s;
+}
+.feature-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 8px 32px #0008;
+}
+.calculator-section, .results-section, .dashboard-section, .offset-section, .projects-section, .awareness-section, .reports-section {
+  max-width: 700px;
+  margin: 2.5rem auto;
+  background: #232d26;
+  border-radius: 1rem;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 2px 16px #0005;
+}
+.calculator-section h2, .results-section h2, .dashboard-section h2, .offset-section h2, .projects-section h2, .awareness-section h2, .reports-section h2 {
+  color: #3cff3c;
+  margin-bottom: 1.5rem;
+}
+form input, form select {
+  display: block;
+  width: 100%;
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: #181f1c;
+  color: #e0ffe0;
+  font-size: 1rem;
+  box-shadow: 0 1px 4px #0003;
+}
+form input:focus, form select:focus {
+  outline: 2px solid #3cff3c;
+}
+.live-preview {
+  background: #181f1c;
+  color: #3cff3c;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  min-height: 2.5rem;
+}
+.suggestions {
+  margin: 2rem 0 1rem 0;
+  background: #181f1c;
+  border-radius: 0.5rem;
+  padding: 1rem 1.5rem;
+}
+.suggestions h3 {
+  color: #aaffaa;
+}
+.suggestions ul {
+  margin: 0.5rem 0 0 1.2rem;
+  color: #e0ffe0;
+}
+.dashboard-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.dashboard-filters select {
+  flex: 1;
+}
+.dashboard-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.offset-cards, .project-cards, .awareness-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+.offset-card, .project-card, .awareness-card {
+  background: #181f1c;
+  border-radius: 1rem;
+  box-shadow: 0 2px 16px #0005;
+  padding: 1.5rem 1.2rem;
+  min-width: 220px;
+  max-width: 320px;
+  flex: 1 1 220px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.offset-card:hover, .project-card:hover, .awareness-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 8px 32px #0008;
+}
+.offset-card .btn, .project-card .btn {
+  margin-top: 1rem;
+}
+.awareness-card img {
+  width: 64px;
+  margin-bottom: 1rem;
+}
+footer {
+  background: #101613;
+  color: #aaffaa;
+  text-align: center;
+  padding: 1.2rem 0 0.7rem 0;
+  margin-top: 3rem;
+  border-top: 1px solid #232d26;
+}
+@media (max-width: 900px) {
+  .features {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .dashboard-charts {
+    flex-direction: column;
+  }
+}
+@media (max-width: 700px) {
+  .calculator-section, .results-section, .dashboard-section, .offset-section, .projects-section, .awareness-section, .reports-section {
+    padding: 1.2rem 0.7rem;
+  }
+  nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+  }
+}
+`;
+
+/* ---------- js/script.js ---------- */
+const script_js = `
+// Live calculation preview for calculator.html
+document.addEventListener('DOMContentLoaded', function() {
+  const calcForm = document.getElementById('calcForm');
+  if (calcForm) {
+    const preview = document.getElementById('livePreview');
+    calcForm.addEventListener('input', function() {
+      const coal = parseFloat(calcForm.coal_produced.value) || 0;
+      const diesel = parseFloat(calcForm.diesel_used.value) || 0;
+      const elec = parseFloat(calcForm.electricity_used.value) || 0;
+      if (coal > 0) {
+        const co2 = coal*2.5 + diesel*2.68 + elec*0.92;
+        const intensity = co2 / coal;
+        preview.innerHTML = \`<b>Estimated CO₂:</b> \${co2.toFixed(2)} kg<br>
+        <b>Emission Intensity:</b> \${intensity.toFixed(3)} kgCO₂/ton coal\`;
+      } else {
+        preview.innerHTML = '';
+      }
+    });
+  }
+
+  // Results page: show last entry and chart
+  if (document.getElementById('resultSummary')) {
+    fetch('backend/fetchReport.php')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.mine_name) {
+          document.getElementById('resultSummary').innerHTML = \`
+            <h3>\${data.mine_name} (\${data.location})</h3>
+            <p><b>Total CO₂:</b> \${data.co2_kg} kg</p>
+            <p><b>Emission Intensity:</b> \${data.emission_intensity} kgCO₂/ton coal</p>
+          \`;
+          // Chart
+          const ctx = document.getElementById('resultChart').getContext('2d');
+          new Chart(ctx, {
+            type: 'pie',
+            data: {
+              labels: ['Coal', 'Diesel', 'Electricity'],
+              datasets: [{
+                data: [
+                  data.coal_produced*2.5,
+                  data.diesel_used*2.68,
+                  data.electricity_used*0.92
+                ],
+                backgroundColor: ['#3cff3c','#1e7f1e','#aaffaa']
+              }]
+            },
+            options: {
+              plugins: { legend: { labels: { color: '#e0ffe0' } } }
+            }
+          });
+          // PDF download
+          document.getElementById('downloadPDF').onclick = function() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.text('Carbon Emission Report', 10, 10);
+            doc.text(\`Mine: \${data.mine_name}\`, 10, 20);
+            doc.text(\`Location: \${data.location}\`, 10, 30);
+            doc.text(\`Total CO₂: \${data.co2_kg} kg\`, 10, 40);
+            doc.text(\`Emission Intensity: \${data.emission_intensity} kgCO₂/ton coal\`, 10, 50);
+            doc.save('emission-report.pdf');
+          }
+        }
+      });
+  }
+
+  // Dashboard: fetch all reports and populate charts/filters
+  if (document.getElementById('emissionTrendChart')) {
+    fetch('backend/fetchReports.php')
+      .then(res => res.json())
+      .then(data => {
+        // Populate filters
+        const mines = [...new Set(data.map(r => r.mine_name))];
+        const years = [...new Set(data.map(r => (r.created_at||'').slice(0,4)))];
+        const regions = [...new Set(data.map(r => r.location))];
+        const mineFilter = document.getElementById('mineFilter');
+        const yearFilter = document.getElementById('yearFilter');
+        const regionFilter = document.getElementById('regionFilter');
+        mines.forEach(m => { let o=document.createElement('option'); o.value=m; o.text=m; mineFilter.appendChild(o); });
+        years.forEach(y => { let o=document.createElement('option'); o.value=y; o.text=y; yearFilter.appendChild(o); });
+        regions.forEach(r => { let o=document.createElement('option'); o.value=r; o.text=r; regionFilter.appendChild(o); });
+
+        function filterData() {
+          let filtered = data;
+          if (mineFilter.value) filtered = filtered.filter(r=>r.mine_name===mineFilter.value);
+          if (yearFilter.value) filtered = filtered.filter(r=>(r.created_at||'').slice(0,4)===yearFilter.value);
+          if (regionFilter.value) filtered = filtered.filter(r=>r.location===regionFilter.value);
+          return filtered;
+        }
+        function updateCharts() {
+          const filtered = filterData();
+          // Emission trend (line)
+          const labels = filtered.map(r=>r.mine_name + ' (' + (r.created_at||'').slice(0,4) + ')');
+          const co2s = filtered.map(r=>parseFloat(r.co2_kg));
+          const intensities = filtered.map(r=>parseFloat(r.emission_intensity));
+          emissionTrendChart.data.labels = labels;
+          emissionTrendChart.data.datasets[0].data = co2s;
+          emissionTrendChart.update();
+          intensityChart.data.labels = labels;
+          intensityChart.data.datasets[0].data = intensities;
+          intensityChart.update();
+        }
+        const emissionTrendChart = new Chart(document.getElementById('emissionTrendChart').getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: [],
+            datasets: [{
+              label: 'Total CO₂ (kg)',
+              data: [],
+              borderColor: '#3cff3c',
+              backgroundColor: '#1e7f1e44',
+              tension: 0.3
+            }]
+          },
+          options: {
+            plugins: { legend: { labels: { color: '#e0ffe0' } } },
+            scales: { x: { ticks: { color: '#e0ffe0' } }, y: { ticks: { color: '#e0ffe0' } } }
+          }
+        });
+        const intensityChart = new Chart(document.getElementById('intensityChart').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: [],
+            datasets: [{
+              label: 'Emission Intensity (kgCO₂/ton)',
+              data: [],
+              backgroundColor: '#aaffaa'
+            }]
+          },
+          options: {
+            plugins: { legend: { labels: { color: '#e0ffe0' } } },
+            scales: { x: { ticks: { color: '#e0ffe0' } }, y: { ticks: { color: '#e0ffe0' } } }
+          }
+        });
+        mineFilter.onchange = yearFilter.onchange = regionFilter.onchange = updateCharts;
+        updateCharts();
+      });
+  }
+
+  // Offset projects (offset.html)
+  if (document.getElementById('offsetProjects')) {
+    fetch('backend/fetchOffsets.php')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('offsetProjects').innerHTML = data.map(proj => \`
+          <div class="offset-card" data-aos="zoom-in">
+            <h3>\${proj.project_name}</h3>
+            <p><b>Credits:</b> \${proj.credits}</p>
+            <p><b>Cost:</b> ₹\${proj.cost}</p>
+            <button class="btn" onclick="purchaseCredit('\${proj.id}')">Buy & Retire</button>
+          </div>
+        \`).join('');
+      });
+    window.purchaseCredit = function(id) {
+      const buyer = prompt('Enter your name to purchase and retire credits:');
+      if (!buyer) return;
+      fetch('backend/purchaseCredit.php', {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: 'id='+encodeURIComponent(id)+'&buyer='+encodeURIComponent(buyer)
+      }).then(res=>res.text()).then(msg=>{
+        alert(msg);
+        location.reload();
+      });
+    }
+  }
+
+  // Projects marketplace (projects.html)
+  if (document.getElementById('projectMarketplace')) {
+    fetch('backend/fetchOffsets.php')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('projectMarketplace').innerHTML = data.map(proj => \`
+          <div class="project-card" data-aos="slide-up">
+            <h3>\${proj.project_name}</h3>
+            <p><b>Credits:</b> \${proj.credits}</p>
+            <p><b>Cost:</b> ₹\${proj.cost}</p>
+            <button class="btn" onclick="purchaseCredit('\${proj.id}')">Purchase</button>
+          </div>
+        \`).join('');
+      });
+    window.purchaseCredit = function(id) {
+      const buyer = prompt('Enter your name to purchase credits:');
+      if (!buyer) return;
+      fetch('backend/purchaseCredit.php', {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: 'id='+encodeURIComponent(id)+'&buyer='+encodeURIComponent(buyer)
+      }).then(res=>res.text()).then(msg=>{
+        alert(msg);
+        location.reload();
+      });
+    }
+  }
+
+  // Reports page
+  if (document.getElementById('reportsList')) {
+    fetch('backend/fetchReports.php')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('reportsList').innerHTML = data.map(r => \`
+          <div class="offset-card" data-aos="fade-up">
+            <h3>\${r.mine_name} (\${r.location})</h3>
+            <p><b>CO₂:</b> \${r.co2_kg} kg</p>
+            <p><b>Intensity:</b> \${r.emission_intensity} kgCO₂/ton</p>
+            <button class="btn" onclick="downloadReport(\${r.id})">Download PDF</button>
+          </div>
+        \`).join('');
+      });
+    window.downloadReport = function(id) {
+      fetch('backend/fetchReport.php?id='+id)
+        .then(res=>res.json())
+        .then(data=>{
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF();
+          doc.text('Carbon Emission Report', 10, 10);
+          doc.text(\`Mine: \${data.mine_name}\`, 10, 20);
+          doc.text(\`Location: \${data.location}\`, 10, 30);
+          doc.text(\`Total CO₂: \${data.co2_kg} kg\`, 10, 40);
+          doc.text(\`Emission Intensity: \${data.emission_intensity} kgCO₂/ton coal\`, 10, 50);
+          doc.save('emission-report-\'+id+\'.pdf');
+        });
+    }
+  }
+});
+`;
+
+/* ---------- backend/db.php ---------- */
+const db_php = `
+<?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "coal_carbon";
+$conn = new mysqli($servername, $username, $password, $dbname);
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+?>
+`;
+
+/* ---------- backend/saveData.php ---------- */
+const saveData_php = `
+<?php
+include 'db.php';
+$mine = $_POST['mine_name'];
+$location = $_POST['location'];
+$coal = floatval($_POST['coal_produced']);
+$diesel = floatval($_POST['diesel_used']);
+$elec = floatval($_POST['electricity_used']);
+// Simple CO2 calculation (demo)
+$co2 = $coal*2.5 + $diesel*2.68 + $elec*0.92;
+$emission_intensity = $coal > 0 ? $co2 / $coal : 0;
+$sql = "INSERT INTO emissions (mine_name, location, coal_produced, diesel_used, electricity_used, co2_kg, emission_intensity)
+VALUES ('$mine', '$location', '$coal', '$diesel', '$elec', '$co2', '$emission_intensity')";
+if($conn->query($sql) === TRUE){
+  // Audit log
+  $details = addslashes(json_encode([
+    "mine_name"=>$mine,"location"=>$location,"coal_produced"=>$coal,"diesel_used"=>$diesel,"electricity_used"=>$elec,"co2_kg"=>$co2,"emission_intensity"=>$emission_intensity
+  ]));
+  $conn->query("INSERT INTO audit_log (action_type, details) VALUES ('save_emission', '$details')");
+  header("Location: ../results.html");
+} else {
+  echo "Error: " . $conn->error;
+}
+$conn->close();
+?>
+`;
+
+/* ---------- backend/fetchReport.php ---------- */
+const fetchReport_php = `
+<?php
+include 'db.php';
+$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+if ($id > 0) {
+  $sql = "SELECT * FROM emissions WHERE id=$id";
+} else {
+  $sql = "SELECT * FROM emissions ORDER BY id DESC LIMIT 1";
+}
+$res = $conn->query($sql);
+if ($row = $res->fetch_assoc()) {
+  echo json_encode($row);
+} else {
+  echo '{}';
+}
+$conn->close();
+?>
+`;
+
+/* ---------- backend/fetchReports.php ---------- */
+const fetchReports_php = `
+<?php
+include 'db.php';
+$res = $conn->query("SELECT * FROM emissions ORDER BY created_at DESC");
+$data = [];
+while($row = $res->fetch_assoc()) $data[] = $row;
+echo json_encode($data);
+$conn->close();
+?>
+`;
+
+/* ---------- backend/fetchOffsets.php ---------- */
+const fetchOffsets_php = `
+<?php
+include 'db.php';
+$res = $conn->query("SELECT * FROM offsets");
+$data = [];
+while($row = $res->fetch_assoc()) $data[] = $row;
+echo json_encode($data);
+$conn->close();
+?>
+`;
+
+/* ---------- backend/purchaseCredit.php ---------- */
+const purchaseCredit_php = `
+<?php
+include 'db.php';
+$id = intval($_POST['id']);
+$buyer = $conn->real_escape_string($_POST['buyer']);
+$sql = "UPDATE offsets SET buyer='$buyer', retired=1 WHERE id=$id";
+if($conn->query($sql) === TRUE){
+  // Audit log
+  $details = addslashes(json_encode(["offset_id"=>$id,"buyer"=>$buyer]));
+  $conn->query("INSERT INTO audit_log (action_type, details) VALUES ('purchase_offset', '$details')");
+  echo "Credits purchased and retired!";
+} else {
+  echo "Error: " . $conn->error;
+}
+$conn->close();
+?>
+`;
+
+/* ---------- backend/auditLog.php ---------- */
+const auditLog_php = `
+<?php
+include 'db.php';
+$res = $conn->query("SELECT * FROM audit_log ORDER BY created_at DESC LIMIT 200");
+$data = [];
+while($row = $res->fetch_assoc()) $data[] = $row;
+echo json_encode($data);
+$conn->close();
+?>
+`;
+
+/* ---------- database/schema.sql ---------- */
+const schema_sql = `
+CREATE DATABASE IF NOT EXISTS coal_carbon;
+USE coal_carbon;
+
+CREATE TABLE emissions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  mine_name VARCHAR(200),
+  location VARCHAR(200),
+  coal_produced FLOAT,
+  diesel_used FLOAT,
+  electricity_used FLOAT,
+  co2_kg FLOAT,
+  emission_intensity FLOAT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE offsets (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  project_name VARCHAR(200),
+  credits INT,
+  cost FLOAT,
+  buyer VARCHAR(200),
+  retired BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE audit_log (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  action_type VARCHAR(100),
+  details TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Predefined sample data
+INSERT INTO emissions (mine_name, location, coal_produced, diesel_used, electricity_used, co2_kg, emission_intensity) VALUES
+('Mine A', 'Jharkhand', 5000, 2000, 10000, 15000, 3),
+('Mine B', 'Chhattisgarh', 8000, 3000, 15000, 25000, 3.125),
+('Mine C', 'Odisha', 4000, 1500, 8000, 12000, 3);
+
+INSERT INTO offsets (project_name, credits, cost, buyer, retired) VALUES
+('Tree Plantation - Jharkhand', 1000, 5000, '', TRUE),
+('Solar Project - Rajasthan', 2000, 12000, '', TRUE),
+('Soil Carbon Capture - MP', 1500, 8000, '', TRUE);
+`;
+
+/*
+==========================
+To use:
+- Save each string to its respective file in the project structure.
+- Place Chart.js, jsPDF, and AOS via CDN as shown in HTML files.
+- Place sample images/icons in assets/images/ and assets/images/icons/.
+- The backend PHP endpoints are ready for REST-style AJAX.
+==========================
+*/

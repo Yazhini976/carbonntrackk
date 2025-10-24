@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Future Carbon Emission Prediction (2026–2030) | CarbonTrack</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-dark: #16232e;
+      --green: #6ee7b7;
+      --text: #e6f1ef;
+      --text-muted: #b2c2c2;
+      --border: #233447;
+    }
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3rem;
+      padding-bottom: 2rem;
+    }
+    .heading {
+      color: var(--green);
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+    .chart-container {
+      background: #1e2d3a;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(34, 197, 94, 0.07);
+      padding: 2rem 2.5rem 1.5rem 2.5rem;
+      margin: 0 auto;
+      max-width: 750px;
+      width: 95vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    canvas {
+      background: transparent;
+      border-radius: 12px;
+      max-width: 100%;
+      height: 420px !important;
+      box-shadow: 0 2px 12px rgba(110,231,183,0.04);
+    }
+    @media (max-width: 700px) {
+      .chart-container {
+        padding: 1.2rem 0.5rem 1rem 0.5rem;
+      }
+      .heading {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="heading">📈 Future Carbon Emission Predictions (2026–2030)</h1>
+
+  <!-- Predicted Growth Graph -->
+  <div class="chart-container">
+    <h2 class="heading" style="font-size:1.4rem; color:#ffd369;">Predicted Growth (Business as Usual)</h2>
+    <canvas id="predictedChart"></canvas>
+  </div>
+
+  <!-- Controlled Scenario Graph -->
+  <div class="chart-container">
+    <h2 class="heading" style="font-size:1.4rem; color:#6ee7b7;">Controlled Scenario (With Actions)</h2>
+    <canvas id="controlledChart"></canvas>
+  </div>
+
+  <script>
+    const years = [2026, 2027, 2028, 2029, 2030];
+
+    // 1. Predicted Growth Chart
+    new Chart(document.getElementById('predictedChart').getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: 'Energy',
+            data: [7600, 7700, 7800, 7900, 8000],
+            borderColor: 'rgba(110,231,183,0.95)',
+            backgroundColor: 'rgba(110,231,183,0.13)',
+            borderWidth: 3,
+            borderDash: [8, 6],
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(110,231,183,0.95)',
+            tension: 0.25
+          },
+          {
+            label: 'Transport',
+            data: [5600, 5700, 5800, 5900, 6000],
+            borderColor: 'rgba(255,224,102,0.85)',
+            backgroundColor: 'rgba(255,224,102,0.13)',
+            borderWidth: 3,
+            borderDash: [8, 6],
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(255,224,102,0.85)',
+            tension: 0.25
+          },
+          {
+            label: 'Industry',
+            data: [6600, 6700, 6800, 6900, 7000],
+            borderColor: 'rgba(94,211,255,0.85)',
+            backgroundColor: 'rgba(94,211,255,0.13)',
+            borderWidth: 3,
+            borderDash: [8, 6],
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(94,211,255,0.85)',
+            tension: 0.25
+          },
+          {
+            label: 'Agriculture',
+            data: [4600, 4700, 4800, 4900, 5000],
+            borderColor: 'rgba(255,94,94,0.85)',
+            backgroundColor: 'rgba(255,94,94,0.13)',
+            borderWidth: 3,
+            borderDash: [8, 6],
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(255,94,94,0.85)',
+            tension: 0.25
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: "#b2c2c2", font: { size: 13, weight: 'bold' }, usePointStyle: true }
+          },
+          title: {
+            display: true,
+            text: 'Predicted Carbon Emissions (No Action)',
+            color: '#ffd369',
+            font: { size: 16, weight: 'bold' }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#e6f1ef' }, grid: { color: '#233447' }
+          },
+          y: {
+            ticks: { color: '#e6f1ef' }, grid: { color: '#233447' },
+            suggestedMin: 4000, suggestedMax: 8500
+          }
+        }
+      }
+    });
+
+    // 2. Controlled Scenario Chart
+    new Chart(document.getElementById('controlledChart').getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: 'Energy',
+            data: [7600, 7550, 7500, 7450, 7400],
+            borderColor: 'rgba(110,231,183,0.85)',
+            backgroundColor: 'rgba(110,231,183,0.1)',
+            borderWidth: 3,
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(110,231,183,0.85)',
+            tension: 0.25
+          },
+          {
+            label: 'Transport',
+            data: [5600, 5550, 5500, 5450, 5400],
+            borderColor: 'rgba(255,224,102,0.75)',
+            backgroundColor: 'rgba(255,224,102,0.1)',
+            borderWidth: 3,
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(255,224,102,0.75)',
+            tension: 0.25
+          },
+          {
+            label: 'Industry',
+            data: [6600, 6550, 6500, 6450, 6400],
+            borderColor: 'rgba(94,211,255,0.75)',
+            backgroundColor: 'rgba(94,211,255,0.1)',
+            borderWidth: 3,
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(94,211,255,0.75)',
+            tension: 0.25
+          },
+          {
+            label: 'Agriculture',
+            data: [4600, 4550, 4500, 4450, 4400],
+            borderColor: 'rgba(255,94,94,0.75)',
+            backgroundColor: 'rgba(255,94,94,0.1)',
+            borderWidth: 3,
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(255,94,94,0.75)',
+            tension: 0.25
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: "#b2c2c2", font: { size: 13, weight: 'bold' }, usePointStyle: true }
+          },
+          title: {
+            display: true,
+            text: 'Controlled Carbon Emissions (With Actions)',
+            color: '#6ee7b7',
+            font: { size: 16, weight: 'bold' }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#e6f1ef' }, grid: { color: '#233447' }
+          },
+          y: {
+            ticks: { color: '#e6f1ef' }, grid: { color: '#233447' },
+            suggestedMin: 4000, suggestedMax: 8500
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

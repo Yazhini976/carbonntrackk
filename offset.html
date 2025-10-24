@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offsets | CarbonTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #16232e;
+      --bg-card: #1e2d3a;
+      --green: #6ee7b7;
+      --green-dark: #0a7d4f;
+      --yellow: #ffe066;
+      --red: #ff5e5e;
+      --text: #e6f1ef;
+      --text-muted: #b2c2c2;
+      --border: #233447;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #12201a;
+      color: #fff;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--green);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s, background 0.2s;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: var(--green);
+      color: #1a3c2e;
+    }
+    .offset-section {
+      max-width: 900px;
+      margin: 2.5rem auto 2rem auto;
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(34, 197, 94, 0.07);
+      padding: 2.5rem 2rem 2rem 2rem;
+      position: relative;
+      z-index: 1;
+      border: 1px solid var(--border);
+    }
+    .offset-section h2 {
+      text-align: center;
+      color: var(--green);
+      margin-bottom: 1.5rem;
+      font-size: 2.2rem;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+    .offset-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .offset-card {
+      background: var(--bg-dark);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(34, 197, 94, 0.07);
+      padding: 2rem 1.5rem;
+      flex: 1 1 250px;
+      min-width: 250px;
+      max-width: 320px;
+      text-align: center;
+      transition: transform 0.18s, box-shadow 0.18s;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .offset-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(34, 197, 94, 0.13);
+      border-color: var(--green);
+    }
+    .offset-card h3 {
+      color: var(--green);
+      margin-bottom: 0.7rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .offset-card p {
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+    .offset-card .btn {
+      margin-top: auto;
+      background: var(--green);
+      color: #1a3c2e;
+      border: none;
+      border-radius: 25px;
+      padding: 0.75rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+    .offset-card .btn:hover {
+      background: #34d399;
+      color: #fff;
+    }
+    .offset-summary {
+      background: var(--bg-dark);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 6px rgba(34,197,94,0.04);
+      color: var(--green);
+      font-size: 1.1rem;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .offset-form {
+      margin-top: 2rem;
+      background: var(--bg-dark);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 1px 6px rgba(34,197,94,0.04);
+      border: 1px solid var(--border);
+    }
+    .offset-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--green);
+      font-weight: 500;
+      text-align: left;
+    }
+    .offset-form input[type="number"] {
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--green);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      background: var(--bg-card);
+      color: var(--text);
+    }
+    .offset-form .btn {
+      background: var(--green);
+      color: #1a3c2e;
+      border: none;
+      border-radius: 25px;
+      padding: 0.75rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      margin-top: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+    .offset-form .btn:hover {
+      background: #34d399;
+      color: #fff;
+    }
+    .offset-result {
+      margin-top: 1.2rem;
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      color: var(--green);
+      font-size: 1.1rem;
+      border: 1px solid var(--green);
+      text-align: center;
+    }
+    footer {
+      background: #1a3c2e;
+      color: #b7f7e3;
+      text-align: center;
+      padding: 1.2rem 0 1rem 0;
+      margin-top: auto;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 900px) {
+      .offset-section {
+        padding: 1.5rem 0.7rem 1.2rem 0.7rem;
+      }
+      nav {
+        flex-direction: column;
+        gap: 0.7rem;
+        padding: 0 1rem;
+      }
+      .offset-options {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .offset-section h2 {
+        font-size: 1.2rem;
+      }
+      .offset-section {
+        margin: 1.2rem 0.2rem;
+      }
+      .offset-card {
+        padding: 1.2rem 0.7rem;
+      }
+      nav ul {
+        gap: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1 class="logo">Carbon<span>Track</span></h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="offset.html" style="background:#6ee7b7; color:#1a3c2e;">Offsets</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="awareness.html">Awareness</a></li>
+      <li><a href="reports.html">Reports</a></li>
+    </ul>
+  </nav>
+</header>
+<section class="offset-section" data-aos="fade-up">
+  <h2>Plan Your Carbon Offsets</h2>
+  <div class="offset-summary" id="offsetSummary">
+    <strong>What are Offsets?</strong><br>
+    Offsets help you neutralize your carbon emissions by supporting activities that remove or avoid CO₂, such as tree plantation, renewable energy, or purchasing carbon credits. Use the tools below to estimate your offset needs and plan your actions.
+  </div>
+  <div class="offset-options">
+    <div class="offset-card" data-aos="fade-right">
+      <h3>🌳 Tree Plantation</h3>
+      <p>Planting trees absorbs CO₂ from the atmosphere. Estimate how many trees you need to plant to offset your emissions.</p>
+      <button class="btn" onclick="scrollToForm('tree')">Estimate Trees</button>
+    </div>
+    <div class="offset-card" data-aos="fade-up">
+      <h3>⚡ Renewable Energy</h3>
+      <p>Switching to solar, wind, or hydro reduces fossil fuel emissions. Calculate the renewable energy needed to offset your footprint.</p>
+      <button class="btn" onclick="scrollToForm('renewable')">Estimate Renewable</button>
+    </div>
+    <div class="offset-card" data-aos="fade-left">
+      <h3>💳 Carbon Credits</h3>
+      <p>Purchase certified carbon credits to offset emissions instantly. Find out how many credits you need.</p>
+      <button class="btn" onclick="scrollToForm('credit')">Estimate Credits</button>
+    </div>
+  </div>
+  <form class="offset-form" id="offsetForm">
+    <label for="emissionInput">Enter Emissions to Offset (tCO₂):</label>
+    <input type="number" id="emissionInput" name="emissionInput" min="0" step="any" placeholder="e.g. 100" required>
+    <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-bottom:1rem;">
+      <button type="button" class="btn" onclick="calculateOffset('tree')">Tree Plantation</button>
+      <button type="button" class="btn" onclick="calculateOffset('renewable')">Renewable Energy</button>
+      <button type="button" class="btn" onclick="calculateOffset('credit')">Carbon Credits</button>
+    </div>
+    <div id="offsetResult" class="offset-result" style="display:none;"></div>
+  </form>
+</section>
+<footer>
+  <p>© 2025 CarbonTrack | Designed for a Greener India</p>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+  function scrollToForm(type) {
+    document.getElementById('offsetForm').scrollIntoView({behavior: 'smooth'});
+    setTimeout(function() {
+      document.getElementById('emissionInput').focus();
+    }, 400);
+  }
+
+  function calculateOffset(type) {
+    const emission = parseFloat(document.getElementById('emissionInput').value);
+    const resultDiv = document.getElementById('offsetResult');
+    if (!emission || emission <= 0) {
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = "Please enter a valid emission value (tCO₂) to offset.";
+      return;
+    }
+    let result = '';
+    if (type === 'tree') {
+      // 1 mature tree absorbs ~21 kg CO2/year, ~1 tCO2 in 48 years (conservative)
+      // For practical offset, use 1 tree = 20 kg CO2/year, or 1 tCO2 = 50 trees/year
+      const trees = Math.ceil(emission * 50);
+      result = `<strong>Tree Plantation:</strong><br>
+        To offset <b>${emission.toFixed(2)}</b> tCO₂, you need to plant approximately <b>${trees}</b> trees and maintain them for at least 1 year.<br>
+        <span style="color:#0a7d4f;">(Assuming 1 tree absorbs ~20 kg CO₂/year)</span>`;
+    } else if (type === 'renewable') {
+      // 1 MWh renewable = ~0.82 tCO2 avoided (India grid average)
+      // So, MWh needed = emission / 0.82
+      const mwh = emission / 0.82;
+      result = `<strong>Renewable Energy:</strong><br>
+        You need to generate or purchase <b>${mwh.toFixed(2)}</b> MWh of renewable electricity to offset <b>${emission.toFixed(2)}</b> tCO₂.<br>
+        <span style="color:#0a7d4f;">(Based on Indian grid emission factor: 0.82 tCO₂/MWh)</span>`;
+    } else if (type === 'credit') {
+      // 1 carbon credit = 1 tCO2
+      const credits = Math.ceil(emission);
+      result = `<strong>Carbon Credits:</strong><br>
+        You need to purchase <b>${credits}</b> certified carbon credits to offset <b>${emission.toFixed(2)}</b> tCO₂.<br>
+        <span style="color:#0a7d4f;">(1 credit = 1 tCO₂ offset)</span>`;
+    }
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = result;
+  }
+</script>
+</body>
+</html>
